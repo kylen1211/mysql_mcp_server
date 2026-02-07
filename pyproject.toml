@@ -1,13 +1,24 @@
 [project]
 name = "mysql_mcp_server"
-version = "0.2.2"
-description = "A Model Context Protocol (MCP) server that enables secure interaction with MySQL databases. This server allows AI assistants to list tables, read data, and execute SQL queries through a controlled interface, making database exploration and analysis safer and more structured."
+version = "0.3.0"
+description = "A Model Context Protocol (MCP) server that enables secure interaction with MySQL databases. Supports both local (stdio) and remote (HTTP/SSE) modes."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "mcp>=1.0.0",
     "mysql-connector-python>=9.1.0",
+    "sse-starlette>=3.2.0",
+    "starlette>=0.52.1",
+    "uvicorn>=0.40.0",
 ]
+
+[project.optional-dependencies]
+http = [
+    "starlette>=0.40.0",
+    "uvicorn>=0.32.0",
+    "sse-starlette>=2.0.0",
+]
+
 [[project.authors]]
 name = "Dana K. Williams"
 email = "dana_w@designcomputer.com"
@@ -18,3 +29,4 @@ build-backend = "hatchling.build"
 
 [project.scripts]
 mysql_mcp_server = "mysql_mcp_server:main"
+mysql_mcp_server_http = "mysql_mcp_server.server_http:main"

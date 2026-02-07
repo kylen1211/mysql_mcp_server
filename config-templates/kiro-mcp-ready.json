@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "tidb": {
+      "command": "/Users/good/git/project/mysql_mcp_server/.venv/bin/python",
+      "args": [
+        "/Users/good/git/project/mysql_mcp_server/src/mysql_mcp_server/server.py"
+      ],
+      "env": {
+        "MYSQL_DATASOURCES": "{\"master\":{\"host\":\"3.110.65.148\",\"port\":4000,\"user\":\"root\",\"password\":\"123232BG13AD9211kdAdUlda9\",\"database\":\"goplay_games\"},\"report\":{\"host\":\"13.200.214.38\",\"port\":4000,\"user\":\"root\",\"password\":\"71648408c20e2b186e52f2cd399c7273\",\"database\":\"goplay_stat\"}}",
+        "MYSQL_DEFAULT_DATASOURCE": "master",
+        "MYSQL_CONNECT_TIMEOUT": "60",
+        "MYSQL_CHARSET": "utf8mb4"
+      }
+    }
+  }
+}

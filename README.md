@@ -1,18 +1,22 @@
-![Tests](https://github.com/designcomputer/mysql_mcp_server/actions/workflows/test.yml/badge.svg)
-![PyPI - Downloads](https://img.shields.io/pypi/dm/mysql-mcp-server)
-[![smithery badge](https://smithery.ai/badge/mysql-mcp-server)](https://smithery.ai/server/mysql-mcp-server)
-[![MseeP.ai Security Assessment Badge](https://mseep.net/mseep-audited.png)](https://mseep.ai/app/designcomputer-mysql-mcp-server)
-# MySQL MCP Server
-A Model Context Protocol (MCP) implementation that enables secure interaction with MySQL databases. This server component facilitates communication between AI applications (hosts/clients) and MySQL databases, making database exploration and analysis safer and more structured through a controlled interface.
+# MySQL MCP Server (Enhanced)
 
-> **Note**: MySQL MCP Server is not designed to be used as a standalone server, but rather as a communication protocol implementation between AI applications and MySQL databases.
+A Model Context Protocol (MCP) implementation for MySQL/TiDB databases with circuit breaker resilience.
+
+> **Project Path**: `/Users/good/git/project/mysql_mcp_server`
 
 ## Features
-- List available MySQL tables as resources
-- Read table contents
-- Execute SQL queries with proper error handling
-- Secure database access through environment variables
+
+### Core
+- Multi-datasource support (master/report switching)
+- Dangerous operation protection (blocks DROP/TRUNCATE/mass DELETE)
 - Comprehensive logging
+
+### Connection Resilience (Circuit Breaker)
+- **Non-blocking startup**: Max 10s test, server starts even if DB unreachable
+- **State machine**: UNKNOWN → HEALTHY ↔ UNHEALTHY → PROBING
+- **Smart failure**: Only network errors trigger breaker, SQL errors don't
+- **Probe throttling**: When unhealthy, 1 request probes per 30s
+- **Per-datasource isolation**: Each datasource independent
 
 ## Installation
 ### Manual Installation
@@ -24,6 +28,22 @@ pip install mysql-mcp-server
 To install MySQL MCP Server for Claude Desktop automatically via [Smithery](https://smithery.ai/server/mysql-mcp-server):
 ```bash
 npx -y @smithery/cli install mysql-mcp-server --client claude
+```
+
+## Python Version Requirement
+
+**Important**: `mysql-connector-python` currently only supports Python 3.11. If your system Python is newer (3.12+), the MCP server will fail to start.
+
+This project includes a `.python-version` file that locks Python to 3.11. When using `uv`, it will automatically download and use Python 3.11 if not available on your system.
+
+If you encounter version compatibility issues:
+```bash
+# Remove existing virtual environment
+rm -rf .venv
+
+# Recreate with Python 3.11
+uv venv --python 3.11
+uv sync
 ```
 
 ## Configuration
