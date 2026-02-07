@@ -1,0 +1,12 @@
+{
+  "default": "master",
+  "datasources": {
+    "master": {
+      "host": "your-host",
+      "port": 4000,
+      "user": "your-user",
+      "password": "your-password",
+      "database": "your-database"
+    }
+  }
+}

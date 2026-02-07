@@ -22,4 +22,4 @@ uv.lock
 # Distribution directories
 *.dist-info/
 
-pypi_publishing_notes.md
+pypi_publishing_notes.mdconfig.json
